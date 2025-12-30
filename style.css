@@ -1,0 +1,309 @@
+:root { color-scheme: light; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: #ffffff;
+  color: #111111;
+}
+
+/* app 영역을 카드로 */
+#app { 
+  background: rgb(255, 255, 255);
+  border: 20px solid #228B22;
+  border-radius: 20px;
+  padding: 28px 26px;
+}
+
+.wrap { max-width: 560px; margin: 0 auto; padding: 26px 16px; }
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.07);
+}
+
+.center { text-align: center; }
+
+.center h1 {
+  font-size: 40px;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+  color: #228B22;
+}
+
+
+h1 { font-size: 20px; margin: 0 0 10px; letter-spacing: -0.3px; }
+
+.sub { font-size: 13px; opacity: .72; margin: 0 0 14px; line-height: 1.6; }
+
+label { display: block; font-size: 13px; opacity: .85; margin: 12px 0 6px; }
+
+input, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.12);
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+}
+input:focus, select:focus { border-color: rgba(0,0,0,.35); }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.btn {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 12px;
+  font-size: 16px;
+  cursor: pointer;
+  /*초록색*/
+  background: #228B22;
+  color: #fff;
+  margin-top: 14px;
+}
+.btn.secondary { background: transparent; color: #111; border: 1px solid rgba(0,0,0,.14); }
+.btn.danger { background: #fff; color: #b00020; border: 1px solid rgba(176,0,32,.25); }
+
+.fortune { font-size: 22px; line-height: 1.55; margin: 14px 0 10px; letter-spacing: -0.2px; }
+
+.meta { font-size: 12px; opacity: .7; margin-top: 8px; }
+
+/* 액션 영역 정렬 */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+/* 공통: 작은 버튼 */
+.actions .btn {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 9px;
+  font-size: 12px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.tiny { font-size: 12px; opacity: .65; margin-top: 10px; text-align: center; }
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.06);
+  margin-top: 8px;
+}
+
+.loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  opacity: .75;
+  margin-top: 6px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.35);
+  animation: b 1s infinite;
+}
+.dot:nth-child(2){ animation-delay: .15s }
+.dot:nth-child(3){ animation-delay: .3s }
+@keyframes b { 0%, 80%, 100% { transform: translateY(0); opacity: .3 } 40% { transform: translateY(-4px); opacity: 1 } }
+
+
+/*결과창*/
+/* ===== Fortune Result UI ===== */
+.score-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin: 10px 0 6px;
+}
+
+.fortune-text {
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.2px;
+  color: #111;
+
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+
+/* =========================
+   🍀 Clover Score (FINAL)
+   맨 아래에 붙여넣기
+========================= */
+
+/* 클로버 */
+.score.clover{
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+
+  transform: rotate(-45deg);
+  display: grid;
+  place-items: center;
+
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  color: #fff;
+  font-size: 44px;
+  font-weight: 900;
+
+  margin: 15px 0;   /* 위아래 여백 */
+}
+
+/* 숫자는 잎 위로 */
+.score.clover .score-num{
+  position: relative;
+  z-index: 5;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+
+/* 위/아래 잎 2개 */
+.score.clover::before,
+.score.clover::after{
+  content: "";
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.score.clover::before{ top: 0; left: 34px; }
+.score.clover::after { bottom: 0; left: 34px; }
+
+/* 좌/우 잎 2개 */
+.score.clover .leaf{
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.score.clover .leaf-left { left: 0; top: 34px; }
+.score.clover .leaf-right{ right: 0; top: 34px; }
+
+/* ✅ 잎 4개에 점수별 색 적용*/
+.score.high.clover::before,
+.score.high.clover::after,
+.score.high.clover .leaf{
+  background: #377e07;
+}
+
+.score.mid.clover::before,
+.score.mid.clover::after,
+.score.mid.clover .leaf{
+  background: #ffd900;
+}
+
+.score.low.clover::before,
+.score.low.clover::after,
+.score.low.clover .leaf{
+  background: #f88686;
+}
+
+
+
+/* ✅ 점수별 색을 "잎"에 적용 */
+.score.high.clover::before,
+.score.high.clover::after,
+.score.high.clover .leaf{
+  background: #377e07;
+}
+
+.score.mid.clover::before,
+.score.mid.clover::after,
+.score.mid.clover .leaf{
+  background: #ffd900;
+}
+
+.score.low.clover::before,
+.score.low.clover::after,
+.score.low.clover .leaf{
+  background: #f88686;
+}
+
+
+.grid3{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mini-card{
+  border: 1px solid rgba(3, 75, 35, 0.349);
+  border-radius: 14px;
+  padding: 12px 10px;
+  background: #c3fac623;
+  text-align: center;
+}
+
+.mini-title{
+  font-size: 12px;
+  opacity: .65;
+  margin: 0 0 6px;
+}
+
+.mini-value{
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* 모바일에서 3칸이 너무 좁으면 2칸/1칸으로 */
+@media (max-width: 380px){
+  .grid3{
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/*관리자*/
+.admin-message {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(0,0,0,.55);
+  text-align: center;
+}
+
+/* 관리자 링크 – 모든 상태에서 밑줄 제거 */
+.admin-link,
+.admin-link:link,
+.admin-link:visited,
+.admin-link:hover,
+.admin-link:active,
+.admin-link:focus {
+  text-decoration: none;
+  color: inherit;
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Today Lucky admin</title>
+
+    <!-- ✅ CSS 연결 -->
+    <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="card">
+            <a class="back" href="index.html">&lt;</a>
+            <h1>비밀 페이지</h1>
+            <p class="sub">운세 아래에 표시됨</p>
+
+            <!-- 잠금 게이트 -->
+            <div id="gate">
+                <input id="pin" type="password" placeholder="PW" autocomplete="off" />
+                <button class="btn" id="enterBtn">들어가기</button>
+            </div>
+
+            <!-- 편집 패널 -->
+            <div id="panel" style="display:none;">
+                <label for="adminMessage">비밀 멘트</label>
+                <textarea id="adminMessage" rows="5" placeholder="멘트 적기🍀"></textarea>
+
+                <div class="row">
+                    <button class="btn" id="saveMsgBtn">저장</button>
+                </div>
+                
+                <p class="tiny">
+                    비워서 저장하면 멘트가 숨겨짐<br />
+                    저장 후 메인 페이지에서 새로고침하면 반영
+                </p>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ JS 연결 -->
+    <script src="admin.js"></script>
+</body>
+
+</html>
